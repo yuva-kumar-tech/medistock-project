@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuva|MediStock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="loginView" class="login-screen">
+    <button class="theme-toggle login-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span>
+    </button>
+    <section class="login-shell">
+      <div class="login-intro">
+        <div class="brand brand-light"><span class="brand-icon">✚</span> MediStock</div>
+        <div class="intro-copy">
+          <span class="eyebrow">PHARMACY MANAGEMENT SYSTEM</span>
+          <h1>Pharmacist<br>Portal</h1>
+          <p>Welcome to the MediStock pharmacist panel. Manage your daily pharmacy operations with ease and efficiency.</p>
+          <ul class="feature-list">
+            <li><span>▦</span> Medicine inventory management</li>
+            <li><span>▣</span> Expiry date tracking</li>
+            <li><span>▤</span> Stock level notifications</li>
+            <li><span>▧</span> Reports and analytics</li>
+          </ul>
+        </div>
+        <div class="intro-footer">SMARTER STOCK. SAFER CARE.</div>
+      </div>
+      <div class="login-form-side">
+        <div class="login-card">
+          <div class="login-emblem">♟</div>
+          <div class="auth-switch" role="tablist" aria-label="Account access">
+            <button type="button" class="active" id="showSignIn" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" id="showSignUp" role="tab" aria-selected="false">Sign up</button>
+          </div>
+          <h2 id="authTitle">Pharmacist Sign in</h2>
+          <p class="muted" id="authDescription">Enter your credentials to access your dashboard</p>
+          <form id="loginForm">
+            <label for="username">Username</label>
+            <input id="username" name="username" placeholder="Pharmacist ID" autocomplete="username" required>
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+              <button type="button" class="show-password" id="togglePassword" aria-label="Show password">◉</button>
+            </div>
+            <button class="btn btn-primary login-btn" type="submit">Sign in <span>→</span></button>
+            <p id="loginError" class="form-error" role="alert"></p>
+        
+            <div class="login-links">
+              <a href="#" id="forgotLink">Forgot Password?</a>
+             
+            </div>
+          </form>
+          <form id="signupForm" class="hidden">
+            <label for="newUsername">Username</label>
+            <input id="newUsername" name="username" placeholder="3-24 letters, numbers, dot, _ or -" autocomplete="username" minlength="3" maxlength="24" pattern="(?:[A-Za-z0-9._]|-){3,24}" required>
+            <label for="newPassword">Password</label>
+            <input id="newPassword" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" maxlength="128" required>
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" minlength="8" maxlength="128" required>
+            <button class="btn btn-primary login-btn" type="submit">Create account <span>→</span></button>
+            <p id="signupError" class="form-error" role="alert"></p>
+            <div class="login-links"><a href="#" id="showSignInLink">Already have an account? Sign in</a></div>
+          </form>
+      
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appView" class="app hidden">
+    <header class="topbar">
+      <a class="brand" href="#" data-page="dashboard"><span class="brand-icon">✚</span> MediStock</a>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+      <nav id="mainNav">
+        <a href="#" data-page="dashboard" class="active">▣ <span>Dashboard</span></a>
+        <a href="#" data-page="add">✚ <span>Add Medicine</span></a>
+        <a href="#" data-page="inventory">▦ <span>Inventory</span></a>
+        <a href="#" data-page="expiry">▣ <span>Expiry Alerts</span></a>
+        <a href="#" data-page="generate">▤ <span>Generate Report</span></a>
+        <a href="#" data-page="reports">▧ <span>My Reports</span></a>
+        <a href="#" data-page="profile">♙ <span>Profile</span></a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span>
+      </button>
+      <div class="user-area"><span>♙</span><b id="welcomeName">Welcome, Yuva</b><button id="logoutBtn">↪ Logout</button></div>
+    </header>
+    <main class="content">
+      <div id="pageContent"></div>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <aside id="assistantPanel" class="assistant-panel" aria-label="Local inventory assistant">
+      <div class="assistant-header">
+        <div><b>Local Inventory Assistant</b><small>Browser-only helper · Not medical advice</small></div>
+        <button id="assistantClose" type="button" aria-label="Close assistant">×</button>
+      </div>
+      <div class="assistant-prompts">
+        <button type="button" data-assistant-prompt="Summarize inventory">Summary</button>
+        <button type="button" data-assistant-prompt="Show low stock">Low stock</button>
+        <button type="button" data-assistant-prompt="Show expiry alerts">Expiry alerts</button>
+      </div>
+      <div id="assistantMessages" class="assistant-messages" aria-live="polite">
+        <p class="assistant-message assistant">Ask about stock, expiry dates or a medicine name. You can also say “set stock Paracetamol to 12” or “delete Paracetamol”; changes require confirmation.</p>
+      </div>
+      <form id="assistantForm" class="assistant-form">
+        <input id="assistantInput" type="text" placeholder="Ask about your inventory..." autocomplete="off" required>
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+      <p class="assistant-disclaimer">Uses only this browser's saved inventory. Does not provide medical advice or contact an AI service.</p>
+    </aside>
+    <button id="assistantToggle" class="assistant-toggle" type="button" aria-controls="assistantPanel" aria-expanded="false">✦ Assistant</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
