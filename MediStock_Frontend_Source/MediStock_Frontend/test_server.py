@@ -7,6 +7,16 @@ from unittest.mock import Mock, patch
 
 from server import create_app
 
+# ---------------- AWS CONNECTION ----------------
+REGION = os.environ.get("AWS_REGION", "ap-south-1")
+
+dynamodb = boto3.resource('dynamodb', region_name=REGION)
+sns = boto3.client('sns', region_name=REGION)
+
+users_table = dynamodb.Table('orderconfirmation')
+data_table = dynamodb.Table('email-user')
+
+SNS_TOPIC_ARN = "arn:aws:sns:ap-southeast-2:933643055634:orderconfirmation:d7f369e3-f2da-4cd9-9f3c-4e302bbcf41e"
 
 class MediStockApiTests(unittest.TestCase):
     def setUp(self):
