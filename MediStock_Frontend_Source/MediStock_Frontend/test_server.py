@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 from server import create_app
 
 # ---------------- AWS CONNECTION ----------------
-REGION = os.environ.get("AWS_REGION", "ap-south-1")
+REGION = os.environ.get("AWS_REGION", "ap-southeast-2")
 
 dynamodb = boto3.resource('dynamodb', region_name=REGION)
 sns = boto3.client('sns', region_name=REGION)
