@@ -1,4 +1,5 @@
 import json
+import boto3
 import os
 import tempfile
 import unittest
